@@ -1,178 +1,58 @@
-# Computer Interfacing, BLE Sensing and Indoor Positioning Lab
+# BLE Sensing and Indoor Positioning Lab
 
-<p align="center">
-  <a href="https://github.com/lhlizdabezt/ThucHanhGTMT/releases/latest"><img src="https://img.shields.io/github/v/release/lhlizdabezt/ThucHanhGTMT?style=for-the-badge&logo=github&label=Release" alt="Latest release for ThucHanhGTMT" /></a>
-  <a href="https://github.com/lhlizdabezt/ThucHanhGTMT/tags"><img src="https://img.shields.io/github/v/tag/lhlizdabezt/ThucHanhGTMT?style=for-the-badge&logo=git&label=Tag" alt="Latest tag for ThucHanhGTMT" /></a>
-  <img src="https://img.shields.io/badge/Portfolio-English%20review%20ready-0f766e?style=for-the-badge" alt="English portfolio ready" />
-</p>
+This computer interfacing lab has two prototypes. The sensor-node firmware reads an AHT20 over I2C on a Silicon Labs EFR32MG21, displays temperature and relative humidity on the lab LCD, and sends measurements over BLE advertisements and UART. A Windows C logger reads the serial stream and saves timestamped samples in SQLite. The positioning prototype uses BLE beacon signal strength and trilateration to display an estimated location on an Android room map.
 
-<p align="center">
-  <img src="assets/portfolio-motion.svg" alt="Animated engineering portfolio visual for ThucHanhGTMT" width="100%" />
-</p>
+## Project files
 
-## Overview
+| Component | Files |
+| --- | --- |
+| Silicon Labs board project | [Simplicity Studio project](LONG1_2-20260513T142225Z-3-001/LONG1_2/LONG1_2.slcp), [application](LONG1_2-20260513T142225Z-3-001/LONG1_2/app.c), [AHT20 driver](LONG1_2-20260513T142225Z-3-001/LONG1_2/aht20.c), [advertising data](LONG1_2-20260513T142225Z-3-001/LONG1_2/custom_adv.c), [LCD formatting](LONG1_2-20260513T142225Z-3-001/LONG1_2/lcd_display.c) |
+| Windows logger | [C logger with Win32 serial I/O and SQLite](TH%20GTMT-20260513T142230Z-3-001/TH%20GTMT/TEST.c) |
+| Android positioning | [Kotlin source excerpt](LONG1_2-20260513T142225Z-3-001/LONG1_2/a.kt), [calculation excerpt](LONG1_2-20260513T142225Z-3-001/LONG1_2/k.kotlin.calculateP) |
+| Coursework | [Project report](22207056_report_DoAn.pdf), [presentation](22207056_report_DoAn%20%282%29.pptx), [Lab 6 report](22207056_report_lab6.pdf) |
 
-`ThucHanhGTMT` documents a computer interfacing lab where an AHT20 temperature and humidity sensor is read through I2C on a Silicon Labs BLE SoC, displayed locally on an LCD, advertised through BLE payload data, and logged on a Windows host through UART/VCOM and SQLite. The same evidence package also preserves BLE RSSI indoor-positioning work with beacon placement, trilateration logic and Android map screenshots.
+## Build and inspect
 
-The repository is written for HR screening and engineering review. It keeps the project scope clear: this is a student lab and portfolio evidence package, not a commercial data-acquisition product.
+### EFR32 sensor node
 
-## Evidence at a glance
+1. Open the `LONG1_2.slcp` project in Simplicity Studio with Simplicity SDK 2024.6.2. The project specifies the BRD4180B radio board. Check the mainboard and sensor connections against the [board guide](https://www.silabs.com/documents/public/user-guides/ug427-brd4180b-user-guide.pdf) and the project's [pin configuration](LONG1_2-20260513T142225Z-3-001/LONG1_2/LONG1_2.pintool.xml).
+2. Build and flash with the compatible mainboard and debugger. The firmware starts the sensor timer at 1,000 ms and configures the BLE advertising interval to 50 ms. These intervals control different operations.
+3. Connect over the board's virtual COM port at 115200 baud, 8N1. Look for lines beginning with `D:`. The fields after the prefix are temperature in degrees Celsius and relative humidity in percent.
 
-| Field | Detail |
-|---|---|
-| Repository | [github.com/lhlizdabezt/ThucHanhGTMT](https://github.com/lhlizdabezt/ThucHanhGTMT) |
-| Portfolio category | Computer interfacing, embedded data acquisition, BLE sensor logging, BLE RSSI indoor positioning |
-| Review scope | Academic lab snapshot with source, reports, screenshots, and visual evidence |
-| Latest release | [2026 portfolio refresh](https://github.com/lhlizdabezt/ThucHanhGTMT/releases/tag/portfolio-refresh-2026-08-29) |
-| Version tags | [Repository tags](https://github.com/lhlizdabezt/ThucHanhGTMT/tags) |
-| Visual evidence | Firmware, terminal, SQLite, beacon placement, trilateration and Android BLE map screenshots |
-| Visual policy | English README labels, ASCII-safe SVG text, no moving connector-line patterns |
-| Hardware dependency | Silicon Labs BLE SoC, AHT20 sensor, LCD and UART/VCOM connection |
-| Host dependency | Windows C build environment, SQLite source files and an available COM port |
+### Windows SQLite logger
 
-## System Flow
-
-| Stage | Evidence in Repository | Engineering Point |
-|---|---|---|
-| Sensor input | `LONG1_2-20260513T142225Z-3-001/LONG1_2/aht20.c` | Starts and reads AHT20 temperature and humidity measurements over I2C |
-| Embedded processing | `LONG1_2-20260513T142225Z-3-001/LONG1_2/app.c` | Converts sensor values, updates advertising data and prints UART log frames |
-| Local display | `LONG1_2-20260513T142225Z-3-001/LONG1_2/lcd_display.c` | Shows measured data on the LCD without relying on host-side parsing |
-| BLE payload | `LONG1_2-20260513T142225Z-3-001/LONG1_2/custom_adv.c` | Packs manufacturer-specific BLE advertising bytes with BCD sensor values |
-| Host logging | `TH GTMT-20260513T142230Z-3-001/TH GTMT/TEST.c` | Reads UART/VCOM frames and stores timestamped records in SQLite |
-| Indoor positioning | `LONG1_2-20260513T142225Z-3-001/LONG1_2/a.kt` and `k.kotlin.calculateP` | Captures the RSSI, trilateration and room-map logic used in the Android BLE view |
-| Portfolio visual | `assets/gtmt-data-flow.gif` | Shows the sensor-to-database flow without moving connector lines |
-
-## Evidence Highlights
-
-- AHT20 sensor acquisition through I2C.
-- Silicon Labs BLE SoC firmware path with LCD display, BLE advertising and UART/VCOM logging.
-- Windows-side C logger using SQLite for timestamped sensor records.
-- BLE RSSI indoor-positioning evidence with F1/F2/F3 beacons, 8x8 room mapping and Android screen captures.
-- Release-backed GIF and SVG assets designed for GitHub README rendering.
-- Reports and slide material preserved as reviewable course artifacts.
-
-## Visual Evidence
-
-The screenshots are preserved as technical evidence from the lab. The README captions, alt text and table labels are written in English for international review.
-
-| Firmware and host logging | Database evidence | Indoor-positioning logic |
-|---|---|---|
-| <img src="assets/evidence/aht20-i2c-read.png" alt="AHT20 I2C read function with raw humidity and temperature conversion" width="100%" /> | <img src="assets/evidence/sqlite-sensor-table.png" alt="SQLite Browser showing timestamped temperature humidity RSSI and sensor period records" width="100%" /> | <img src="assets/evidence/kotlin-trilateration-snippet.png" alt="Kotlin trilateration snippet updating the indoor user position and room label" width="100%" /> |
-| AHT20 command trigger, read buffer and conversion formula. | Logged sensor rows in the SQLite review table. | Position calculation path for the Android indoor map. |
-
-| UART and BLE runtime | Beacon placement | Android map result |
-|---|---|---|
-| <img src="assets/evidence/uart-vcom-sqlite-terminal.png" alt="Terminal output showing UART sensor frames saved to the database" width="100%" /> | <img src="assets/evidence/beacon-placement-room-diagram.png" alt="8 by 8 room diagram with F1 F2 and F3 beacon coordinates" width="100%" /> | <img src="assets/evidence/android-ble-position-screen.jpg" alt="Android BLE screen showing current room position and beacon readings" width="100%" /> |
-| UART/VCOM frames are parsed and saved to SQLite. | F1, F2 and F3 placement for room-coordinate review. | Mobile BLE view with map position and beacon telemetry. |
-
-| RSSI model view | Map close-up | Beacon readings |
-|---|---|---|
-| <img src="assets/evidence/rssi-trilateration-diagram.png" alt="RSSI trilateration diagram for three BLE beacons and a user device" width="100%" /> | <img src="assets/evidence/android-room-map.png" alt="Android room map close-up with the estimated user position" width="100%" /> | <img src="assets/evidence/android-beacon-readings.jpg" alt="Android BLE beacon reading card with RSSI distance temperature and humidity values" width="100%" /> |
-| Trilateration concept used by the indoor-positioning prototype. | Current position rendered on a four-room 8x8 map. | Beacon RSSI, distance, temperature and humidity values. |
-
-## Evidence Index
-
-| Asset | Review purpose |
-|---|---|
-| `assets/evidence/aht20-i2c-read.png` | AHT20 I2C read sequence and datasheet conversion formula |
-| `assets/evidence/uart-vcom-sqlite-terminal.png` | UART/VCOM data stream and host save confirmation |
-| `assets/evidence/sqlite-sensor-table.png` | SQLite database records for temperature, humidity, RSSI and sensor period values |
-| `assets/evidence/beacon-placement-room-diagram.png` | 8x8 beacon placement setup for F1, F2 and F3 |
-| `assets/evidence/rssi-trilateration-diagram.png` | RSSI trilateration concept and user-device coordinate estimate |
-| `assets/evidence/kotlin-trilateration-snippet.png` | Android/Kotlin position update logic |
-| `assets/evidence/android-ble-position-screen.jpg` | Mobile BLE screen with room position and beacon telemetry |
-| `assets/evidence/android-room-map.png` | Map close-up for the estimated user position |
-| `assets/evidence/android-beacon-readings.jpg` | RSSI, distance, temperature and humidity readings per beacon |
-
-## Repository Structure
-
-| Path | Purpose |
-|---|---|
-| `assets/` | README-ready SVG and GIF visuals for portfolio review |
-| `assets/evidence/` | Project screenshots used as reviewer evidence |
-| `LONG1_2-20260513T142225Z-3-001/LONG1_2/` | Silicon Labs BLE SoC firmware project and sensor/display source files |
-| `TH GTMT-20260513T142230Z-3-001/TH GTMT/` | Windows C/SQLite UART logger source tree |
-| `22207056_report_DoAn.pdf` | Project report artifact |
-| `22207056_report_DoAn (2).pptx` | Project presentation artifact |
-| `22207056_report_lab6.pdf` | Supporting lab report artifact |
-| `scripts/render_gtmt_data_flow.py` | Repeatable renderer for the English GIF visual |
-
-## How to Review
-
-1. Start with this README to understand the project boundary and evidence map.
-2. Open the latest release to confirm the preserved review snapshot and release assets.
-3. Inspect `app.c`, `aht20.c`, `lcd_display.c` and `custom_adv.c` for the embedded sensor path.
-4. Inspect `TEST.c` for the Windows host logger, COM-port handling and SQLite insert flow.
-5. Inspect `a.kt`, `k.kotlin.calculateP` and `assets/evidence/` for the BLE RSSI indoor-positioning evidence.
-6. Check `assets/gtmt-data-flow.gif` and `assets/portfolio-motion.svg` for the portfolio-facing visual summary.
-7. Use the reports for course context, diagrams and lab deliverables.
-
-## Run or Inspect Locally
-
-The firmware side requires the Silicon Labs toolchain and compatible hardware. The host logger can be inspected without hardware, but live logging requires the board to stream UART frames.
-
-### Firmware Review Path
-
-```text
-Open LONG1_2-20260513T142225Z-3-001/LONG1_2/LONG1_2.slcp in Simplicity Studio.
-Review app.c for the timer, BLE event and UART log flow.
-Review aht20.c for the I2C command sequence and conversion formula.
-Review lcd_display.c for local display formatting.
-```
-
-### Indoor Positioning Review Path
-
-```text
-Review a.kt and k.kotlin.calculateP for the position-update logic.
-Open assets/evidence/beacon-placement-room-diagram.png for the 8x8 room setup.
-Open assets/evidence/android-room-map.png and android-beacon-readings.jpg for the Android BLE evidence.
-Treat this as prototype evidence unless the full Android project is added later.
-```
-
-### Host Logger Build Path
+From the repository root, use PowerShell with MinGW-w64 GCC on `PATH`.
 
 ```powershell
-cd "TH GTMT-20260513T142230Z-3-001\TH GTMT"
+Set-Location "TH GTMT-20260513T142230Z-3-001\TH GTMT"
 gcc TEST.c sqlite3.c -o App.exe
-```
-
-Before running the logger, edit `COM_PORT_NAME` in `TEST.c` to match the board's actual COM port. The source currently uses a Windows serial path format such as `\\\\.\\COM10`.
-
-```powershell
 .\App.exe
 ```
 
-## FAQ
+Before compiling, set `COM_PORT_NAME` in `TEST.c` to the port shown in Windows Device Manager. The C literal for COM10 is `"\\\\.\\COM10"`. Close other serial applications before starting the logger. Press **R** to begin saving rows, **S** to return to the menu, or **Esc** at the menu to exit. The executable writes `sensor_data.db` in its working directory.
 
-| Question | Answer |
-|---|---|
-| Is this a production data-acquisition system? | No. It is a lab workflow and portfolio evidence package. |
-| What should a reviewer focus on first? | The AHT20 I2C read flow, BLE advertising payload, UART/VCOM logger, SQLite insert path and BLE RSSI map evidence. |
-| Why are the visuals English-only? | The repository is intended for international HR and engineering review, and SVG/GIF text must avoid mojibake or unreadable labels. |
-| Why avoid connector-line animation? | GitHub profile cards can become visually noisy at small widths. The current visuals use cards and pulses instead. |
-| What are F1, F2 and F3? | They are BLE beacon references used for the indoor-positioning room diagram and RSSI evidence. |
-| Does the repository contain a full Android project? | No. It preserves Kotlin logic snippets and screenshots for review context, while the complete Android project would need to be added separately. |
-| Can the project run without hardware? | The source can be reviewed and parts can be built, but live sensor logging requires the board, sensor, LCD and COM port. |
+The host menu sends period and start/stop commands. The checked-in firmware snapshot transmits samples on its timer and has no matching command parser. The period columns in the database reflect the host menu values. The checked-in database schema records timestamp, temperature, humidity, sensor period, and BLE period, while the archive includes an earlier screenshot with an RSSI column.
 
-## Scope and Boundaries
+### Android positioning evidence
 
-This repository demonstrates embedded firmware, interface debugging, host-side sensor logging and BLE RSSI indoor-positioning evidence in a lab setting. It does not claim industrial calibration, production security hardening, cloud telemetry, field deployment, certified location accuracy, or long-term reliability testing.
+Review the [beacon placement](assets/evidence/beacon-placement-room-diagram.png) and [trilateration diagram](assets/evidence/rssi-trilateration-diagram.png) next to the Kotlin excerpts. The archived captures show the estimated position on an 8 x 8 map and the readings from beacons F1, F2, and F3. The source excerpts support review of the calculation and map updates. A separate Android project would be needed to rebuild that application.
 
-## Professional Links
+## Lab images
 
-| Channel | Link |
-|---|---|
-| GitHub profile | [github.com/lhlizdabezt](https://github.com/lhlizdabezt) |
-| Resume | [Luong Hai Long CV](https://github.com/lhlizdabezt/lhlizdabezt/blob/main/resume/Luong_Hai_Long_CV.pdf) |
-| LinkedIn | [linkedin.com/in/lhlizdabezt](https://www.linkedin.com/in/lhlizdabezt) |
-| Work email | [luonghailong.work@gmail.com](mailto:luonghailong.work@gmail.com) |
-| Student email | [22207056@student.hcmus.edu.vn](mailto:22207056@student.hcmus.edu.vn) |
-| Phone | [+84 988 114 708](tel:+84988114708) |
-| Facebook | [facebook.com/wageseadrake](https://www.facebook.com/wageseadrake) |
-| Instagram | [instagram.com/lhlizdabezt](https://www.instagram.com/lhlizdabezt) |
-| YouTube | [youtube.com/@lhlizdabezt](https://www.youtube.com/@lhlizdabezt) |
-| TikTok | [tiktok.com/@wageseadrake](https://www.tiktok.com/@wageseadrake) |
+| Sensor conversion | Serial logger | SQLite recording |
+| --- | --- | --- |
+| ![AHT20 temperature and relative humidity conversion](assets/evidence/aht20-i2c-read.png) | ![UART frames and logger save messages](assets/evidence/uart-vcom-sqlite-terminal.png) | ![Archived SQLite sensor records](assets/evidence/sqlite-sensor-table.png) |
 
-## Writing Standard
+| Position calculation | Android map | Beacon readings |
+| --- | --- | --- |
+| ![Kotlin trilateration excerpt](assets/evidence/kotlin-trilateration-snippet.png) | ![Indoor position on the room map](assets/evidence/android-room-map.png) | ![BLE beacon RSSI and estimated distance](assets/evidence/android-beacon-readings.jpg) |
 
-The README follows an evidence-first style: direct technical nouns, clear academic boundaries, release-backed artifacts, reviewable source paths and no inflated claims beyond what the repository can support.
+The [full Android screen](assets/evidence/android-ble-position-screen.jpg) and [data-flow animation](assets/gtmt-data-flow.gif) are also available.
+
+## Troubleshooting
+
+- If Windows reports that the COM port cannot open, check the port number and close any Simplicity Studio or serial terminal session that holds the port.
+- If the logger opens but saves no rows, use a serial terminal first to confirm that complete `D:<temperature>,<humidity>` lines arrive. Close the terminal before starting the logger.
+- If the BLE map position moves while a receiver is stationary, compare the beacon RSSI readings and placement geometry. The archive provides prototype screenshots without a position-accuracy measurement.
+
+The Windows logger built with MinGW-w64 GCC from the repository files. Live sensor readings and localization accuracy require the original lab hardware and setup. Download the tagged files from the [latest release](https://github.com/lhlizdabezt/ThucHanhGTMT/releases/latest).

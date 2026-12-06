@@ -1,4 +1,4 @@
-# v1.2.4 - Build and evidence guide
+# v1.2.5 - Build and evidence guide
 
 - Linked the firmware, Win32 logger, Kotlin excerpts, and coursework from the README.
 - Documented the exact radio board and SDK, serial settings, SQLite columns, and host/firmware command differences.

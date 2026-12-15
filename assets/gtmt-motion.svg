@@ -1,36 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="340" viewBox="0 0 1100 340" role="img" aria-labelledby="title desc">
-  <title id="title">ThucHanhGTMT BLE sensing and indoor positioning visual</title>
-  <desc id="desc">English ASCII-safe SVG visual for ThucHanhGTMT with AHT20 logging and BLE RSSI map evidence, without moving connector lines.</desc>
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0f172a" />
-      <stop offset="55%" stop-color="#0f766e" />
-      <stop offset="100%" stop-color="#2563eb" />
-    </linearGradient>
-    <style>
-      .title { font: 800 34px Segoe UI, Arial, sans-serif; fill: #f8fafc; letter-spacing: 0; }
-      .subtitle { font: 650 19px Segoe UI, Arial, sans-serif; fill: #dbeafe; letter-spacing: 0; }
-      .chipText { font: 800 15px Segoe UI, Arial, sans-serif; fill: #0f172a; letter-spacing: 0; }
-      .caption { font: 700 16px Segoe UI, Arial, sans-serif; fill: #e2e8f0; letter-spacing: 0; }
-      .panel { fill: rgba(15,23,42,.54); stroke: rgba(255,255,255,.20); stroke-width: 1.2; }
-      .pulse { animation: pulse 3.4s ease-in-out infinite; transform-origin: center; }
-      .soft { animation: soft 4.8s ease-in-out infinite; transform-origin: center; }
-      @keyframes pulse { 0%, 100% { opacity: .78; transform: scale(.99); } 50% { opacity: 1; transform: scale(1.02); } }
-      @keyframes soft { 0%, 100% { opacity: .68; } 50% { opacity: 1; } }
-    </style>
-  </defs>
-  <rect width="1100" height="340" rx="26" fill="url(#bg)" />
-  <rect x="38" y="34" width="1024" height="292" rx="22" class="panel" />
-  <text x="72" y="66" class="title">ThucHanhGTMT</text>
-  <text x="72" y="96" class="subtitle">BLE sensing lab with AHT20 data, RSSI beacons and Android map evidence</text>
-  <text x="72" y="124" class="subtitle">I2C, UART/VCOM, SQLite logging and release-backed screenshots.</text>
-  <g>
-    <g class="pulse"><rect x="61" y="226" width="181" height="48" rx="16" fill="#e0f2fe" /><text x="151.5" y="256" text-anchor="middle" class="chipText">aht20 i2c</text></g>
-    <g class="pulse"><rect x="260" y="226" width="181" height="48" rx="16" fill="#dcfce7" /><text x="350.5" y="256" text-anchor="middle" class="chipText">ble rssi</text></g>
-    <g class="pulse"><rect x="459" y="226" width="181" height="48" rx="16" fill="#fef9c3" /><text x="549.5" y="256" text-anchor="middle" class="chipText">android map</text></g>
-    <g class="pulse"><rect x="658" y="226" width="181" height="48" rx="16" fill="#fee2e2" /><text x="748.5" y="256" text-anchor="middle" class="chipText">uart vcom</text></g>
-    <g class="pulse"><rect x="857" y="226" width="181" height="48" rx="16" fill="#dbeafe" /><text x="947.5" y="256" text-anchor="middle" class="chipText">sqlite log</text></g>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="324" viewBox="0 0 1100 324" role="img" aria-labelledby="title desc">
+  <title id="title">Decode an AHT20 measurement</title>
+  <desc id="desc">The synthetic reply is 00 80 00 06 00 00 00 in hexadecimal. The humidity code is 80000 and the temperature code is 60000. The last byte is a placeholder.</desc>
+  <rect width="1100" height="324" rx="18" fill="#112c39"/>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="40" y="53" fill="#faf7ee" font-size="32" font-weight="700">AHT20 measurement frame</text>
+    <text x="40" y="89" fill="#c7dce0" font-size="20">Synthetic input in hexadecimal. Byte 3 splits into two four-bit fields.</text>
+    <g text-anchor="middle" fill="#c7dce0" font-size="18">
+      <text x="106" y="135">Byte 0</text>
+      <text x="254" y="135">Byte 1</text>
+      <text x="402" y="135">Byte 2</text>
+      <text x="550" y="135">Byte 3</text>
+      <text x="698" y="135">Byte 4</text>
+      <text x="846" y="135">Byte 5</text>
+      <text x="994" y="135">Byte 6</text>
+    </g>
+    <g fill="#dde6e9">
+      <rect x="40" y="150" width="132" height="62" rx="7"/>
+      <rect x="928" y="150" width="132" height="62" rx="7"/>
+    </g>
+    <g fill="#b1e6d9">
+      <rect x="188" y="150" width="132" height="62" rx="7"/>
+      <rect x="336" y="150" width="132" height="62" rx="7"/>
+      <rect x="484" y="150" width="64" height="62" rx="5"/>
+    </g>
+    <g fill="#f5d494">
+      <rect x="552" y="150" width="64" height="62" rx="5"/>
+      <rect x="632" y="150" width="132" height="62" rx="7"/>
+      <rect x="780" y="150" width="132" height="62" rx="7"/>
+    </g>
+    <g text-anchor="middle" fill="#112c39" font-family="Consolas, monospace" font-size="30" font-weight="700">
+      <text x="106" y="191">00</text>
+      <text x="254" y="191">80</text>
+      <text x="402" y="191">00</text>
+      <text x="516" y="191">0</text>
+      <text x="584" y="191">6</text>
+      <text x="698" y="191">00</text>
+      <text x="846" y="191">00</text>
+      <text x="994" y="191">00</text>
+    </g>
+    <g text-anchor="middle" font-size="19">
+      <text x="106" y="252" fill="#dde6e9">Status</text>
+      <text x="368" y="252" fill="#b1e6d9" font-weight="700">Humidity 0x80000</text>
+      <text x="732" y="252" fill="#f5d494" font-weight="700">Temperature 0x60000</text>
+      <text x="994" y="252" fill="#dde6e9">CRC</text>
+      <text x="106" y="283" fill="#dde6e9">Ready</text>
+      <text x="368" y="283" fill="#b1e6d9">50% RH</text>
+      <text x="732" y="283" fill="#f5d494">25 degrees Celsius</text>
+      <text x="994" y="283" fill="#dde6e9">Placeholder</text>
+    </g>
   </g>
-  <rect x="72" y="292" width="956" height="28" rx="14" fill="rgba(15,23,42,.58)" />
-  <text x="550.0" y="311" text-anchor="middle" class="caption">English visual asset - no connector lines - screenshot-backed evidence</text>
 </svg>
